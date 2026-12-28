@@ -227,15 +227,16 @@
       V.figures.edited.length ? el("p", { cls: "bad", text: "Fee figures you changed from DTI's: " + V.figures.edited.join("; ") }) : null]));
 
     var facts = el("tbody");
-    function fact(a, b) { facts.appendChild(el("tr", {}, [el("td", { "data-label": "Item", text: a }), el("td", { "data-label": "Value", cls: "num", text: b })])); }
+    // only money is right-aligned and kept on one line; a long text value must wrap (trap 19)
+    function fact(a, b, money) { facts.appendChild(el("tr", {}, [el("td", { "data-label": "Item", text: a }), el("td", { "data-label": "Value", cls: money ? "num" : "", text: b })])); }
     fact("Proposed name", V.name.empty ? "—" : V.name.full);
     fact("Territorial scope", V.scope.all ? D.scopeLabel(V.scope.all) : "not picked yet");
     if (V.scope.rows.length) fact("Places it covers", V.scope.rows.map(function (r) {
       return [r.barangay, r.city, r.province, r.region].filter(Boolean).join(", ") + (r.when === "later" ? " (later)" : "");
     }).join("; "));
     if (V.fee) {
-      fact("Registration fee (" + D.scopeLabel(V.fee.scope) + ")", D.formatPeso(V.fee.feeC));
-      fact("Documentary stamp tax", D.formatPeso(V.fee.dstC));
+      fact("Registration fee (" + D.scopeLabel(V.fee.scope) + ")", D.formatPeso(V.fee.feeC), true);
+      fact("Documentary stamp tax", D.formatPeso(V.fee.dstC), true);
       facts.appendChild(el("tr", { cls: "total" }, [el("td", { "data-label": "Item", text: "Total to pay" }), el("td", { "data-label": "Value", cls: "num", text: D.formatPeso(V.fee.totalC) })]));
     }
     k.push(el("div", { cls: "scroll", tabindex: "0", role: "region", "aria-label": "Name, scope and fee" }, [el("table", { cls: "tbl" }, [
