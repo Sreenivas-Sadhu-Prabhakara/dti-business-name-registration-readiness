@@ -1,0 +1,6 @@
+{
+  "name": "dti-business-name-registration-readiness",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>DTI business-name registration readiness · Open MSME</title>
+  <meta name="description" content="Check a proposed Philippine business name against the DTI rules in DAO 18-07, pick the territorial scope that covers every place you will operate, see the fee with the 30-peso stamp tax, and print a go/no-go checklist. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="DTI business-name registration readiness · Open MSME">
+  <meta property="og:description" content="Name rules, territorial scope, fee and a go/no-go checklist before you file on DTI's BNRS.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">DTI name readiness</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero noprint">
+      <div class="wrap">
+        <div class="eyebrow">Tax &amp; registration · Philippines</div>
+        <h1>DTI business-name registration readiness</h1>
+        <p class="lede">Before you file on DTI's Business Name Registration System: check your proposed name against the rules DTI refuses names on, pick the territorial scope that covers every place you will set up, see the fee, and print a go/no-go checklist.</p>
+        <div class="who">
+          <span class="pill">New sole proprietors</span>
+          <span class="pill reg">DTI DAO 18-07</span>
+          <span class="pill reg">Act No. 3883 (Business Name Law)</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note" id="broken" hidden>
+        <p><strong>Your saved entries could not be read.</strong> They may be damaged. Nothing has been changed or saved over them. Copy them out of the browser if you need them, or start again.</p>
+        <button class="btn ghost" id="broken-reset" type="button">Discard saved entries and start empty</button>
+      </div>
+
+      <div class="status noprint" id="status" role="status" aria-live="polite"></div>
+
+      <div class="tabs noprint" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="tab-name" data-tab="name" aria-controls="panel-name" aria-selected="true">1. Name</button>
+        <button type="button" role="tab" id="tab-places" data-tab="places" aria-controls="panel-places" aria-selected="false">2. Places &amp; scope</button>
+        <button type="button" role="tab" id="tab-applicant" data-tab="applicant" aria-controls="panel-applicant" aria-selected="false">3. Applicant</button>
+        <button type="button" role="tab" id="tab-check" data-tab="check" aria-controls="panel-check" aria-selected="false">4. Checklist &amp; fee</button>
+        <button type="button" role="tab" id="tab-rules" data-tab="rules" aria-controls="panel-rules" aria-selected="false">5. Rules</button>
+      </div>
+
+      <section class="card panel" role="tabpanel" id="panel-name" aria-labelledby="tab-name">
+        <h2>Proposed business name</h2>
+        <p class="fine">BNRS builds the name from two parts (DAO 18-07, Rule IV s1): a <strong>dominant portion</strong> — the words, letters or numbers that identify you — and a <strong>descriptor</strong> for the nature of the business, picked from the Philippine Standard Industrial Classification. Type the descriptor you expect to pick.</p>
+        <div class="row2">
+          <div class="field"><label for="n-dom">Dominant portion</label>
+            <input type="text" id="n-dom" autocomplete="off" placeholder="e.g. your distinctive word(s)"></div>
+          <div class="field"><label for="n-desc">Descriptor <span class="hint">nature of business</span></label>
+            <input type="text" id="n-desc" autocomplete="off" placeholder="e.g. Bakery, Sari-Sari Store"></div>
+        </div>
+        <p class="big" id="n-full"></p>
+        <div class="field"><label for="n-owner">Your full name as on your ID <span class="hint">optional, stays in this browser</span></label>
+          <input type="text" id="n-owner" autocomplete="off" placeholder="first, middle, last">
+          <p class="fine">Only used to tell you if the name is just your own true name, which needs no business-name registration (Rule IV s2).</p></div>
+        <h3>What this tool found in the name</h3>
+        <div id="n-findings"></div>
+
+        <h3>Names you found in a BNRS search or nearby</h3>
+        <p class="fine">Search your name on <a href="https://bnrs.dti.gov.ph/">bnrs.dti.gov.ph</a> and copy any close names here, one per line. This tool compares them with yours after ignoring capitals, spaces, punctuation and small words. It cannot see DTI's register, so a clean result here does <strong>not</strong> mean your name is available.</p>
+        <div class="field"><label for="n-cmp">Names to compare, one per line</label>
+          <textarea id="n-cmp" rows="5" autocomplete="off" placeholder="one business name per line"></textarea></div>
+        <div id="n-cmp-out"></div>
+      </section>
+
+      <section class="card panel" role="tabpanel" id="panel-places" aria-labelledby="tab-places" hidden>
+        <h2>Where you will set up</h2>
+        <p class="fine">Territorial scope is the area where the business may locate its offices, stores, shops, branches, plants or other structures, or use the name (Rule I s4.17). It is <strong>not</strong> a limit on where you sell (Rule V s1; FAQ). List every place you will set up during the 5 years the registration lasts, including branches you plan to open later: moving outside the scope means cancelling, and a change of scope is a new application with a new fee (Rule V s2).</p>
+        <div id="places"></div>
+        <div class="btnrow"><button class="btn ghost" id="add-place" type="button">+ Add a place</button></div>
+        <h3>Scope</h3>
+        <div id="scope"></div>
+      </section>
+
+      <section class="card panel" role="tabpanel" id="panel-applicant" aria-labelledby="tab-applicant" hidden>
+        <h2>Who is applying</h2>
+        <div class="row2">
+          <div class="field"><label for="a-nat">The applicant is</label>
+            <select id="a-nat">
+              <option value="">— choose —</option>
+              <option value="filipino">a Filipino citizen</option>
+              <option value="foreign">a non-Philippine national</option>
+              <option value="refugee">a recognised refugee or stateless person</option>
+            </select></div>
+          <div class="field"><label for="a-adult">At least 18 years old?</label>
+            <select id="a-adult">
+              <option value="">— choose —</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select></div>
+        </div>
+        <div class="field" id="a-auth-wrap" hidden><label for="a-auth" id="a-auth-label">Do you have the required authority?</label>
+          <select id="a-auth">
+            <option value="">— choose —</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+          <p class="fine" id="a-auth-note"></p></div>
+        <div class="field"><label for="a-filer">Who files</label>
+          <select id="a-filer">
+            <option value="">— choose —</option>
+            <option value="self">I file it myself</option>
+            <option value="rep">A representative files for me</option>
+          </select></div>
+        <details class="assumptions">
+          <summary>IDs DTI accepts (Annex A)</summary>
+          <ul class="plain" id="ids"></ul>
+          <p class="fine">Another government-issued ID may be accepted if it shows your printed full name, signature and photograph and is valid at the time of application.</p>
+        </details>
+      </section>
+
+      <section class="card panel" role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden>
+        <h2 class="noprint">Go / no-go checklist</h2>
+        <p class="fine noprint">This is this tool's own working checklist, not a DTI form. Only DTI decides whether a name is registered.</p>
+        <div class="btnrow noprint"><button class="btn primary" id="print" type="button">Print / Save PDF</button></div>
+        <div id="pack"></div>
+      </section>
+
+      <section class="card panel" role="tabpanel" id="panel-rules" aria-labelledby="tab-rules" hidden>
+        <h2>Fee figures used</h2>
+        <p class="fine" id="rules-note"></p>
+        <div id="rules"></div>
+        <div class="btnrow"><button class="btn ghost" id="rules-reset" type="button">Put back the DTI figures</button></div>
+        <h2>Your watch list</h2>
+        <p class="fine">The tool warns on DTI's own example words only (Red Cross, Red Crescent, ISIS, NBI, PNP). That list is not complete. Add words you want flagged, one per line; add <code>| 3.8</code> after a word to tie it to a ground in Rule IV s3.</p>
+        <div class="field"><label for="watch">Extra words to flag</label>
+          <textarea id="watch" rows="4" autocomplete="off" placeholder="word or phrase | 3.6"></textarea></div>
+        <div id="watch-out"></div>
+        <h2>Sources</h2>
+        <div class="scroll" tabindex="0" role="region" aria-label="Sources">
+          <table class="tbl" id="sources">
+            <thead><tr><th>What</th><th>Where</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="prose noprint">
+        <h2>How it works</h2>
+        <p><strong>Name.</strong> The tool checks that the name has a dominant portion and a descriptor, refuses <em>company</em>, <em>corporation</em>, <em>incorporated</em> and <em>cooperative</em> (only SEC-registered partnerships and corporations, and CDA-registered cooperatives, may use them), and warns on their short forms, on DTI's own example words and on a dominant portion that only repeats the descriptor. The other grounds in Rule IV s3 need a person's judgement, so the checklist asks you to read them.</p>
+        <p><strong>Scope.</strong> Each place is keyed by region, province, city or municipality and barangay. If every place is in one barangay the scope is Barangay; one city or municipality, City/Municipality; one region, Regional; otherwise National. Places typed two ways count as two places, so a typo can only widen the scope, and the tool names look-alike spellings.</p>
+        <p><strong>Fee.</strong> The territorial-scope fee plus the ₱30 documentary stamp tax. A worked example, made up: one stall in a single barangay is Barangay scope, ₱200 + ₱30 = ₱230. If a second stall in another city of the same region is planned within the 5 years, the scope is Regional: ₱1,000 + ₱30 = ₱1,030.</p>
+        <div class="note">Not covered: renewals and the late-renewal surcharge, the Mayor's/business permit, BIR registration, and whether DTI will judge two names confusingly similar. Related Open MSME tools: <a href="https://sreenivas-sadhu-prabhakara.github.io/ph-8pct-vs-graduated/">8% flat vs graduated rates</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/bir-deadline-calendar-by-taxpayer-type/">BIR deadline calendar</a>.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot noprint">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT · your entries stay in this browser</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/rules.js"></script>
+  <script src="assets/dti.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
