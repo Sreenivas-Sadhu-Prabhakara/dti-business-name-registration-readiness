@@ -187,3 +187,39 @@ test("rules file: four scopes narrowest first, 11 grounds, 18 regions with uniqu
   assert.equal(new Set(R.REGIONS.map((r) => r[0])).size, 18);
   R.FEES.forEach((f) => assert.ok(Number.isInteger(f.centavos) && f.src.startsWith("https://bnrs.dti.gov.ph/")));
 });
+
+// Review 29 Dec 2026: BNRS judges availability per territorial scope (Rule V s1), so a search ticked at one
+// scope must not carry over when the places, and so the scope, change.
+test("the BNRS search tick is tied to the scope as well as the name", () => {
+  const s = tickAll(ready());
+  assert.equal(D.verdict(s).status, "ready");
+  assert.match(D.verdict(s).done.find((i) => i.code === "bnrs-search").text, /with Barangay scope selected/);
+  s.places = [here(), here({ when: "later", city: "Cainta", barangay: "San Juan" })];
+  const v = D.verdict(s);
+  assert.equal(v.scope.all, "regional");
+  const open = v.open.find((i) => i.code === "bnrs-search");
+  assert.ok(open, "a Barangay-scope search does not show the name free at Regional scope");
+  assert.match(open.text, /with Regional scope selected/);
+});
+
+// Review: Rule IV s1 says the dominant portion and descriptor come "in no particular order".
+test("a listed name with the same words in another order is a look-alike, not a clean result", () => {
+  const r = D.compareNames(nm("Aling Nena's", "Sari-Sari Store"), "Sari-Sari Store Aling Nena's\nNena Sari Sari");
+  assert.deepEqual(r.matches.map((m) => [m.name, m.kind]), [["Sari-Sari Store Aling Nena's", "look-alike"]]);
+  const s = tickAll(ready()); s.compareText = "Bakery Aling Nena's";
+  assert.ok(D.verdict(s).open.some((i) => i.code === "ack:cmp:bakeryalingnenas"));
+});
+
+// Review: the user picks the region, so a region that cannot hold the province would give a wrong scope.
+test("a Negros or Siquijor place outside NIR, and one province under two regions, must be checked", () => {
+  const nir = D.pickScope([here({ region: "VI", province: "Negros Occidental", city: "Bacolod City", barangay: "Taculing" }),
+    here({ region: "VI", province: "Iloilo", city: "Iloilo City", barangay: "Jaro" })]);
+  assert.equal(nir.all, "regional", "as typed: one region");
+  assert.ok(nir.lookalikes.some((l) => /Negros Island Region/.test(l.text) && l.ref === "RA 12000 (2024)"));
+  assert.equal(D.pickScope([here({ region: "NIR", province: "Negros Occidental", city: "Bacolod City" })]).lookalikes.length, 0);
+  const two = D.pickScope([here(), here({ region: "NCR", province: "Rizal", city: "Cainta", when: "later" })]);
+  assert.equal(two.all, "national");
+  assert.ok(two.lookalikes.some((l) => /entered under two regions/.test(l.text)));
+  const s = tickAll(ready()); s.places = [here(), here({ region: "NCR", province: "Rizal", city: "Cainta" })];
+  assert.ok(D.verdict(s).open.some((i) => i.code.startsWith("ack:place:region")), "it blocks READY until acknowledged");
+});

@@ -105,7 +105,7 @@
   function compareNames(n, text) {
     var me = checkName(n), out = { compared: 0, matches: [] };
     if (me.empty) return out;
-    var myCore = core(me.full), domCore = coreWords(me.dominant), seen = {};
+    var myCore = core(me.full), mySorted = coreWords(me.full).sort().join(" "), domCore = coreWords(me.dominant), seen = {};
     String(text == null ? "" : text).split(/\r?\n/).forEach(function (line) {
       var other = line.trim().replace(/\s+/g, " "), ck = compact(other);
       if (!ck || seen[ck]) return;
@@ -113,6 +113,8 @@
       var oc = coreWords(other), d, m = null;
       if (ck === me.key) m = { level: "fail", kind: "identical", why: "the same name once capitals, spaces and punctuation are ignored" };
       else if (oc.join("") === myCore) m = { level: "warn", kind: "look-alike", why: "the same once spacing, punctuation, “the/and/ang/mga” and a plural s are ignored" };
+      // Rule IV s1: the dominant portion and descriptor come "in no particular order"
+      else if (oc.slice().sort().join(" ") === mySorted) m = { level: "warn", kind: "look-alike", why: "the same words in another order (a name's parts may come in any order, Rule IV s1)" };
       else if ((d = lev(ck, me.key, me.key.length >= 10 ? 2 : 1)) <= (me.key.length >= 10 ? 2 : 1))
         m = { level: "warn", kind: "look-alike", why: "it differs from yours by " + d + " letter" + (d > 1 ? "s" : "") };
       else if (domCore.length && domCore.join("").length >= 2 && domCore.every(function (w, i) { return oc[i] === w; }))
@@ -169,9 +171,22 @@
       if (seen[k]) return; seen[k] = true;
       out.lookalikes.push({ code: "place:" + compact(k), text: "“" + a + "” and “" + b + "”" + where + " look alike. As typed they count as two different " + kind + ". If they are the same, type them the same way." });
     }
+    rows.forEach(function (r) { // RA 12000 moved these provinces out of Regions VI and VII
+      if (r.region !== "NIR" && R.NIR_PROVINCES.indexOf(place(r.province)) >= 0 && !seen["nir:" + place(r.province)]) {
+        seen["nir:" + place(r.province)] = true;
+        out.lookalikes.push({ code: "place:nir" + compact(r.province), ref: "RA 12000 (2024)", text: "“" + r.province + "” is entered under " + REGION_OK[r.region] + ". Since RA 12000 of 2024 it is in the Negros Island Region (NIR). A Regional scope for the wrong region does not cover the place: pick NIR, or check which region BNRS lists for it." });
+      }
+    });
     for (var i = 0; i < rows.length; i++) for (var j = i + 1; j < rows.length; j++) {
       var a = rows[i], c = rows[j];
-      if (a.region !== c.region) continue;
+      if (a.region !== c.region) {
+        var pv = place(a.province), rk = "region:" + pv;
+        if (pv && pv === place(c.province) && !seen[rk]) { // a province lies in one region only
+          seen[rk] = true;
+          out.lookalikes.push({ code: "place:" + compact(rk), text: "“" + a.province + "” is entered under two regions, " + REGION_OK[a.region] + " and " + REGION_OK[c.region] + ". A province is in one region only. As typed the places count as two regions, a wider and dearer scope: fix the region." });
+        }
+        continue;
+      }
       if (a.ck !== c.ck && (alike(a.city, c.city, cityCore) && (place(a.province) === place(c.province) || !place(a.province) || !place(c.province)))) pair("cities or municipalities", a.city, c.city, "");
       if (a.ck !== c.ck && place(a.city) === place(c.city) && place(a.province) !== place(c.province)) pair("provinces", a.province || "(blank)", c.province || "(blank)", " for " + a.city);
       if (a.ck === c.ck && a.b && c.b && a.b !== c.b && alike(a.b, c.b, function (s) { return s.replace(/ /g, ""); })) pair("barangays", a.barangay, c.barangay, " in " + a.city);
@@ -258,13 +273,15 @@
       else ask("ack:" + m.code, "Rule IV s3.3; Rule V s1", "I checked a name I listed that may be confusingly similar (DTI judges that): " + t, name.key);
     });
     if (!name.empty) {
-      ask("bnrs-search", "Rule IV s3.3; Registration Guide step 3", "I searched this exact name in BNRS (“Check Name Availability”) and it showed as available. This tool cannot see DTI's register.", name.key);
+      // Rule V s1: availability is judged per scope, so a search at one scope says nothing about a wider one
+      ask("bnrs-search", "Rule IV s3.3; Rule V s1; Registration Guide step 3", "I searched this exact name in BNRS (“Check Name Availability”) with " +
+        (scope.all ? scopeLabel(scope.all) + " scope" : "the scope I will apply for (complete the Places tab)") + " selected, and it showed as available. This tool cannot see DTI's register.", name.key + "|" + (scope.all || ""));
       ask("ipophl", "Rule IV s3.3", "I searched IPOPHL's trademark records for the dominant portion. A registered trademark blocks the name.", name.key);
       ask("grounds", "Rule IV s3", "I read the 11 grounds DTI refuses a name on (shown below) and my name falls under none of them.", name.key);
     }
     // scope and fee
     scope.errors.forEach(function (e, i) { block("place-" + i, "Rule V s1", e); });
-    scope.lookalikes.forEach(function (l) { ask("ack:" + l.code, "Rule V s1", "I checked these spellings: " + l.text, l.code); });
+    scope.lookalikes.forEach(function (l) { ask("ack:" + l.code, l.ref || "Rule V s1", "I checked these places: " + l.text, l.code); });
     fig.errors.forEach(function (e, i) { block("figure-" + i, "Rules tab", e); });
     if (cost) ask("fee-checked", "Annex E; BNRS FAQ", "I checked the fee on bnrs.dti.gov.ph today: " + scopeLabel(cost.scope) + " " + formatPeso(cost.feeC) + " + stamp tax " + formatPeso(cost.dstC) + " = " + formatPeso(cost.totalC) + ". DTI is revising DAO 18-07.", cost.scope + "|" + cost.totalC);
     // applicant

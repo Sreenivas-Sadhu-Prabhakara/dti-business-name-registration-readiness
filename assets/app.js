@@ -189,7 +189,7 @@
       kids.push(el("h3", { text: "Places counted" }));
       kids.push(el("div", { cls: "scroll", tabindex: "0", role: "region", "aria-label": "Places counted" }, [el("table", { cls: "tbl" }, [
         el("thead", {}, [el("tr", {}, ["Place", "Barangay", "City / municipality", "Province", "Region", "When"].map(function (h) { return el("th", { text: h }); }))]), tb])]));
-      var notes = s.lookalikes.map(function (l) { return item("warn", l.text, "Typed differently, counted differently"); });
+      var notes = s.lookalikes.map(function (l) { return item("warn", l.text, l.ref || "Typed differently, counted differently"); });
       if (s.noBarangay.length) notes.push(item("info", "No barangay given for: " + s.noBarangay.join(", ") + ". Barangay scope needs every place in one named barangay.", ""));
       if (notes.length) kids.push(el("ul", { cls: "finds" }, notes));
     }

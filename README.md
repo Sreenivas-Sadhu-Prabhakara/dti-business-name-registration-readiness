@@ -16,18 +16,22 @@ for micro and small businesses in India and the Philippines.
    - warns when the dominant portion only repeats the descriptor ("The Drugstore");
    - notes when the name is just your own true name, which needs no business-name registration;
    - compares your name with names you copy in from a BNRS search, ignoring capitals, spacing, punctuation,
-     "the/and/ang/mga" and a plural s, and flags identical names, look-alikes and names that start with your
+     "the/and/ang/mga" and a plural s, and flags identical names, look-alikes (including the same words in
+     another order, since Rule IV s1 lets the parts come in any order) and names that start with your
      dominant portion.
 2. **Scope** — you list every place the business will have an office, store, stall, branch or plant during the
    5-year validity, now or later. Each place is keyed by region, province, city/municipality and barangay; the
    tool picks the narrowest of Barangay, City/Municipality, Regional or National that holds them all, shows
    what registering only for today's places would cost if you then need to re-apply, and explains, from
-   Rule V s1, who could still register the same name elsewhere.
+   Rule V s1, who could still register the same name elsewhere. It flags a province entered under two
+   regions, and Negros Occidental, Negros Oriental or Siquijor entered outside the Negros Island Region
+   (RA 12000 of 2024).
 3. **Fee** — scope fee + ₱30 stamp tax, in integer centavos.
 4. **Checklist** — NO-GO (something to fix), NOT YET (questions or checks left) or READY TO APPLY *as far as
    this tool can check*. The checks it cannot do itself — the BNRS availability search, an IPOPHL trademark
    search, the eleven refusal grounds that need judgement, the fee on DTI's site today — are tick boxes tied to
-   the exact name and fee; change the name or the fee and those ticks no longer count.
+   the exact name and fee, and the BNRS search also to the scope (BNRS judges availability per scope, Rule V
+   s1); change the name, scope or fee and those ticks no longer count.
 
 ## Who it's for
 
@@ -46,7 +50,7 @@ DTI business-name registration.
 | DAO 18-07 Annex E; BNRS FAQ | Barangay ₱200, City/Municipality ₱500, Regional ₱1,000, National ₱2,000, + ₱30 documentary stamp tax (confirmed on the FAQ on 22 Dec 2026) | https://bnrs.dti.gov.ph/faq |
 | DAO 18-07 Rule VIII s3–s4, Rule X s1.2 | 5-year validity; signage and certificate display; business permit within 6 months | download page |
 | BNRS Registration Guide | Pay within 7 calendar days or the application is abandoned; certificate by email; non-Philippine nationals and refugees file documents at a DTI office | https://bnrs.dti.gov.ph/resources/registration-guide |
-| PSA PSGC; RA 12000 (2024) | The 18 regions, including the Negros Island Region | https://psa.gov.ph/classification/psgc |
+| PSA PSGC; RA 12000 (2024) | The 18 regions, including the Negros Island Region (Negros Occidental, Negros Oriental, Siquijor) | https://psa.gov.ph/classification/psgc |
 
 **Not settled:** DTI has said it is revising DAO 18-07. No outcome was found by 29 December 2026. The page
 says so on the checklist and Rules tab, and every fee figure can be changed there (the checklist then names

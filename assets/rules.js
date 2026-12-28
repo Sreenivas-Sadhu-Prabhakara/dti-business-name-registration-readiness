@@ -82,6 +82,8 @@
     ["BARMM", "BARMM — Bangsamoro Autonomous Region in Muslim Mindanao"]
   ];
   var REGIONS_SRC = "https://psa.gov.ph/classification/psgc";
+  // RA 12000 (11 June 2024): the Negros Island Region is Negros Occidental, Negros Oriental and Siquijor (as normalised by dti.js).
+  var NIR_PROVINCES = ["negros occidental", "negros oriental", "siquijor"];
 
   // Annex A: government-issued IDs DTI accepts.
   var IDS = ["Passport", "Driver's License", "PRC ID", "NBI Clearance", "Police Clearance", "Postal ID", "Voter's ID",
@@ -89,7 +91,7 @@
     "Validated State College/University ID", "PhilID or printed ePhilID"];
 
   var api = { FEES: FEES, SCOPES: SCOPES, FIXED: FIXED, GROUNDS: GROUNDS, RESTRICTED: RESTRICTED, ABBREVIATIONS: ABBREVIATIONS,
-    WATCH: WATCH, FILLER: FILLER, REGIONS: REGIONS, REGIONS_SRC: REGIONS_SRC, IDS: IDS };
+    WATCH: WATCH, FILLER: FILLER, REGIONS: REGIONS, REGIONS_SRC: REGIONS_SRC, NIR_PROVINCES: NIR_PROVINCES, IDS: IDS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.DtiRules = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
